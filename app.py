@@ -38,7 +38,7 @@ def process_video(video_path: str, encoder: str = 'vits', input_size: int = 518,
         print(f"Loading {encoder} model...")
         model = load_model(encoder)
         print("Reading video frames...")
-        frames, target_fps = read_video_frames(video_path, max_len=-1, target_fps=-1, max_res=max_res)
+        frames, target_fps = read_video_frames(video_path, process_length=-1, target_fps=-1, max_res=max_res)
         print(f"Estimating depth for {len(frames)} frames...")
         depths, fps = model.infer_video_depth(frames, target_fps, input_size=input_size,
                                               device=DEVICE, fp32=False)
@@ -124,8 +124,7 @@ def create_interface():
                 info_lines.append("NPZ: Saved")
             if 'exr_dir' in outputs:
                 info_lines.append(f"EXR: Saved ({outputs['num_frames']} frames)")
-            info_text_value = "
-".join(info_lines)
+            info_text_value = "\n".join(info_lines)
             return depth_path, info_text_value
         process_btn.click(
             fn=process_fn,
