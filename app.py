@@ -99,7 +99,7 @@ def create_interface():
                 )
                 with gr.Accordion("Advanced Options", open=False):
                     input_size = gr.Slider(minimum=256, maximum=1024, value=518, step=2, label="Input Size")
-                    max_res = gr.Slider(minimum=512, maximum=2048, value=1280, step=128, label="Max Resolution")
+                    max_res = gr.Slider(minimum=512, maximum=4096, value=1280, step=128, label="Max Resolution")
                     grayscale = gr.Checkbox(label="Grayscale Depth", value=False)
                     save_npz = gr.Checkbox(label="Save NPZ", value=False)
                     save_exr = gr.Checkbox(label="Save EXR", value=False)
